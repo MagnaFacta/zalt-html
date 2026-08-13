@@ -7,7 +7,7 @@
         "magnafacta/zalt-late": "^1.0.4",
         "magnafacta/zalt-loader": "^1.0.0",
         "magnafacta/zalt-model": "^2.0.5|2.x-dev",
-        "magnafacta/zalt-util": "^1.0.1",
+        "magnafacta/zalt-util": "^1.0.8",
         "psr/container": "^1.1|^2.0"
     },
     "require-dev": {
