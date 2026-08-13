@@ -4,7 +4,7 @@
     "type": "library",
     "require": {
         "php": ">=8.1.0",
-        "magnafacta/zalt-late": "^1.0.2",
+        "magnafacta/zalt-late": "^1.0.4",
         "magnafacta/zalt-loader": "^1.0.0",
         "magnafacta/zalt-model": "^2.0.5|2.x-dev",
         "magnafacta/zalt-util": "^1.0.1",
@@ -15,7 +15,7 @@
         "laminas/laminas-validator": "^2.20",
         "magnafacta/mutil": "^2.0.1",
         "mezzio/mezzio-session-ext": "^1.12",
-        "phpstan/phpstan": "1.*",
+        "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^10.5",
         "shardj/zf1-future": "^1.21",
         "shardj/zf1-extras-future": "^1.12"

@@ -826,27 +826,24 @@ abstract class ModelImportSnippetAbstract extends \Zalt\Snippets\WizardFormSnipp
         foreach ($for as $transKey => $transName) {
             $translator = $this->getImportTranslator($transKey);
 
-            if ($translator instanceof ModelTranslatorInterface) {
+            $translator->setTargetModel($this->targetModel);
+            $translations = $translator->getFieldsTranslations();
+            $requireds    = $translator->getRequiredFields();
 
-                $translator->setTargetModel($this->targetModel);
-                $translations = $translator->getFieldsTranslations();
-                $requireds    = $translator->getRequiredFields();
+            $minimal[$transName] = ' ';
 
-                $minimal[$transName] = ' ';
+            foreach ($translations as $source => $target) {
+                // Skip numeric fields
+                if (! is_int($source)) {
+                    $required = isset($requireds[$source]);
 
-                foreach ($translations as $source => $target) {
-                    // Skip numeric fields
-                    if (! is_int($source)) {
-                        $required = isset($requireds[$source]);
+                    // Add required row
+                    $results[$target][$requiredKey][$transName] = $required;
 
-                        // Add required row
-                        $results[$target][$requiredKey][$transName] = $required;
-
-                        if ($required) {
-                            $results[$target][$transName] = new \Zalt\Html\HtmlElement('strong', $source);
-                        } else {
-                            $results[$target][$transName] = $source;
-                        }
+                    if ($required) {
+                        $results[$target][$transName] = new \Zalt\Html\HtmlElement('strong', $source);
+                    } else {
+                        $results[$target][$transName] = $source;
                     }
                 }
             }

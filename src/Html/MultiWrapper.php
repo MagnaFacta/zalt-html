@@ -45,7 +45,7 @@ class MultiWrapper extends \Zalt\Ra\MultiWrapper implements \Zalt\Html\HtmlInter
         foreach ($this->_array as $item) {
             $result = $renderer->renderAny($item);
 
-            if ((null !== $result) && strlen($result)) {
+            if (strlen($result)) {
                 $results[] = $result;
             }
         }

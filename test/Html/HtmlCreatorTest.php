@@ -58,19 +58,6 @@ class HtmlCreatorTest extends \PHPUnit\Framework\TestCase
         ]; 
     }
 
-    public static function otherCreationProvider()
-    {
-        return [
-            ['array', Sequence::class, ['a', 'b']],
-            ['call', LateCall::class, ['time']],
-            ['if', LateCall::class, ['time', 'a', 'b']],
-            ['iflink', LateCall::class, [Late::call('time'), ['href' => 'https://go.url', 'link'], ['nolink']]],
-            ['ifmail', LateCall::class, [Late::call('sprintf', '%s', 'me@mo.ma'), 'mail']],
-            ['ifmail', null, [null, 'mail']],
-            ['raw', Raw::class, ['test']],
-        ];
-    }
-
     public function setUp(): void
     {
         ImgElement::setWebRoot(dirname(__DIR__));
@@ -187,7 +174,21 @@ class HtmlCreatorTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('/icons/', ImgElement::getImageDir('blank.png'));
         $this->assertEquals('/icons/', ImgElement::getImageDir('empty.png'));
     }
-    
+
+    public static function otherCreationProvider()
+    {
+        return [
+            ['array', Sequence::class, ['a', 'b']],
+            ['call', LateCall::class, ['time']],
+            ['if', LateCall::class, ['time', 'a', 'b']],
+            ['iflink', LateCall::class, [Late::call('time'), ['href' => 'https://go.url', 'link'], ['nolink']]],
+            ['ifmail', LateCall::class, [Late::call('sprintf', '%s', 'me@mo.ma'), 'mail']],
+            ['ifmail', null, [null, 'mail']],
+            ['raw', Raw::class, ['test']],
+            [null, Creator::class, ['test']],
+        ];
+    }
+
     /**
      * @dataProvider otherCreationProvider
      */

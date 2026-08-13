@@ -193,7 +193,7 @@ class Sequence extends ArrayString implements ElementInterface
             \Zalt\EchoOut\EchoOut::backtrace();
         } // */
         foreach ($this->_specialTypes as $class => $method) {
-            if ($newval instanceof $class) {
+            if (is_string($class) && $newval instanceof $class) {
                 $this->$method($newval, $index);
 
                 return;

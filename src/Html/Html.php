@@ -93,7 +93,7 @@ class Html
      *
      * @param string $tagName Optional tag to create
      * @param mixed $args Optional Ra::args processed settings
-     * @return HtmlElement|Creator or Creator
+     * @return null|HtmlElement|Creator or Creator
      */
     public static function create($tagName = null, ...$args)
     {

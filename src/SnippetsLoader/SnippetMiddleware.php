@@ -30,7 +30,7 @@ use Zalt\Message\MezzioFlashMessenger;
  */
 class SnippetMiddleware implements MiddlewareInterface
 {
-    protected RequestInfo $requestInfo;
+    protected null|RequestInfo $requestInfo = null;
     
     public function __construct(
         protected SnippetLoader $snippetLoader

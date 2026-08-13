@@ -126,13 +126,20 @@ class VerticalTableBridge extends DetailTableBridge
         }
     }
 
+    /**
+     * @param string $name A field name (or fixed text).
+     * @param mixed  $label The label. Default is set to model defined label, but a string or ann HtmlIntrface object can be passed here
+     * @param array  $attr Optional extra/special attributes
+     * @return void
+     * @throws \Zalt\Model\Exception\MetaModelException
+     */
     public function addItem($name, $label = null, array $attr = array())
     {
         list($attr, $hattr) = $this->_checkAttributesFor($name, $attr);
 
         $this->_checkColumnNewRow();
 
-        if (is_string($name) && $this->metaModel->has($name, 'description') && !isset($hattr['title'])) {
+        if ($this->metaModel->has($name, 'description') && !isset($hattr['title'])) {
             $hattr['title'] = $this->metaModel->get($name, 'description');
         }
         if ($this->labelTh) {

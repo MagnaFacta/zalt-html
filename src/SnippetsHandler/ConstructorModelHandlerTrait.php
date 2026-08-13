@@ -22,6 +22,7 @@ use Zalt\SnippetsActions\SnippetActionInterface;
  * @subpackage SnippetsHandler
  * @since      Class available since version 1.0
  */
+// @phpstan-ignore trait.unused
 trait ConstructorModelHandlerTrait
 {
     private static string $_actionMeta = '_actionMeta';

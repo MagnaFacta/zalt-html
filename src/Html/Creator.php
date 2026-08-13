@@ -19,6 +19,7 @@ use Zalt\Late\LateCall;
 use Zalt\Lists\FunctionList;
 use Zalt\Lists\LookupList;
 use Zalt\Ra\Ra;
+use Zalt\Snippets\SnippetInterface;
 
 /**
  * Class for storing references for creating html attributes, elements and other objects.

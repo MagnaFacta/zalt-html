@@ -19,6 +19,7 @@ use Zalt\Base\TranslatorInterface;
  * @subpackage Html\Paginator
  * @since      Class available since version 1.0
  */
+// @phpstan-ignore trait.unused
 trait TranslatablePaginatorTrait
 {
     use TranslateableTrait;

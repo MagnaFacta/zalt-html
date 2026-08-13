@@ -204,7 +204,7 @@ abstract class ModelTableSnippetAbstract extends \Zalt\Snippets\ModelSnippetAbst
                 }
             } elseif ($this->bridgeMode === BridgeInterface::MODE_LAZY) {
                 $bridge->setRepeater($dataModel->loadRepeatable());
-            } elseif (($this->bridgeMode === BridgeInterface::MODE_SINGLE_ROW) && $bridge instanceof BridgeAbstract) {
+            } elseif (($this->bridgeMode === BridgeInterface::MODE_SINGLE_ROW)) {
                 $bridge->setRow($dataModel->loadFirst());
             } else {
                 $bridge->setRepeater($dataModel->load());

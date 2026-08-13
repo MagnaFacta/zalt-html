@@ -20,6 +20,7 @@ use Zalt\SnippetsActions\SnippetActionInterface;
  * @subpackage SnippetsHandler
  * @since      Class available since version 1.0
  */
+// @phpstan-ignore trait.unused
 trait SetModelTrait
 {
     private MetaModellerInterface $_model;

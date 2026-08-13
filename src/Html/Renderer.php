@@ -194,13 +194,7 @@ class Renderer
                 $output = $this->renderArray($content, '', $stack);
 
             } else {
-                 if ($content instanceof \__PHP_Incomplete_Class) {
-                    // \Zalt\EchoOut\EchoOut::r($content, __CLASS__ . '->' .  __FUNCTION__);
-                    $output = '';
-
-                } else {
-                    $output = Html::escape($content);
-                }
+                $output = Html::escape((string) $content);
             }
         } elseif (is_array($content)) { // I.e. empty array
             $output = '';
@@ -265,10 +259,6 @@ class Renderer
 
             } elseif (is_array($value)) {
                 $output[$key] = $this->renderArray($value, '', $stack);
-
-            } elseif ($value instanceof \__PHP_Incomplete_Class) {
-                // \Zalt\EchoOut\EchoOut::r($value, __CLASS__ . '->' .  __FUNCTION__);
-                $output[$key] = '';
 
             } else { // Mop up, should not occur
                 // \Zalt\EchoOut\EchoOut::countOccurences('scalar else');

@@ -15,6 +15,7 @@ namespace Zalt\Html;
 use Zalt\Html\Zend\ZendLabelElement;
 use Zalt\Late\LateCall;
 use Zalt\Ra\Ra;
+use Zalt\Snippets\SnippetInterface;
 
 /**
  * Sprintf class is used to use sprintf with renderable content .
@@ -149,7 +150,7 @@ class Sprintf extends \ArrayObject implements ElementInterface
         }
     }
 
-    public function offsetSet(mixed $index,mixed $newval): void
+    public function offsetSet(mixed $index, mixed $newval): void
     {
         if ($index && (! is_numeric($index))) {
             if (method_exists($this, $fname = 'set' . $index)) {
@@ -160,7 +161,7 @@ class Sprintf extends \ArrayObject implements ElementInterface
         }
 
         foreach ($this->_specialTypes as $class => $method) {
-            if ($newval instanceof $class) {
+            if (is_string($class) && $newval instanceof $class) {
                 $this->$method($newval, $index);
 
                 return;

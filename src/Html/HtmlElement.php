@@ -20,6 +20,7 @@ use Zalt\Late\ParallelRepeater;
 use Zalt\Late\Procrastinator;
 use Zalt\Late\Repeatable;
 use Zalt\Late\RepeatableInterface;
+use Zalt\Snippets\SnippetInterface;
 
 /**
  * HtmlElement is a simple to use, extensible interface to output HTML.
@@ -807,7 +808,7 @@ class HtmlElement implements ElementInterface, Procrastinator
      * This is independent of whether the type is passed as an
      * attribute or element content.
      *
-     * @param $value mixed The value to check
+     * @param $value The value to check
      * @param $key optional The key used to add the value.
      * @return true|false True if nothing was done, false if the $value was processed.
      */
@@ -826,7 +827,7 @@ class HtmlElement implements ElementInterface, Procrastinator
         }
 
         foreach ($this->_specialTypes as $class => $method) {
-            if ($value instanceof $class) {
+            if (is_string($class) && $value instanceof $class) {
                 $this->$method($value, $key);
 
                 return false;

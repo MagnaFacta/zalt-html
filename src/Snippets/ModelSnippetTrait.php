@@ -25,7 +25,7 @@ trait ModelSnippetTrait
     /**
      * The model, use $this->getModel() to fill
      *
-     * @var null|\Zalt\Model\Data\DataReaderInterface;
+     * @var null|\Zalt\Model\Data\DataReaderInterface
      */
     protected $_dataModel = null;
 

@@ -48,9 +48,7 @@ class HtmlFromFileContentSnippet extends HtmlContentSnippet
             $items   = $dom->getElementsByTagName($this->tagName);
 
             foreach ($items as $item) {
-                if ($item instanceof DOMElement) {
-                    $content .= $dom->saveHTML($item);
-                }
+                $content .= $dom->saveHTML($item);
             }
             $this->htmlContent = new Raw($content);
 

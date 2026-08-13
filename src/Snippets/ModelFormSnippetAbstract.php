@@ -186,9 +186,7 @@ abstract class ModelFormSnippetAbstract extends FormSnippetAbstract
          * @var FormBridgeInterface $bridge
          */
         $bridge = $dataModel->getBridgeFor('form');
-        if ($bridge instanceof FormBridgeInterface) {
-            $bridge->setForm($baseform);
-        }
+        $bridge->setForm($baseform);
 
         $this->addBridgeElements($bridge, $dataModel);
 
