@@ -84,7 +84,7 @@ class TableBridge extends TableBridgeAbstract
             
             $tdContent[] = $this->$name;
             if (! $label) {
-                $label = $this->metaModel->get($name, $label);
+                $label = $this->metaModel->get($name, 'label');
             }
             $thContent[] = $this->getHeaderFormatted($name, $label);
 
