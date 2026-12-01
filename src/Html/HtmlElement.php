@@ -551,6 +551,15 @@ class HtmlElement implements ElementInterface, Procrastinator
     public $tagName;
 
     /**
+     * A list of fixed tags that cannot have child nodes, and thus can self-close ( <tag />)
+     * All other elements should have a separate closing tag.
+     * https://developer.mozilla.org/en-US/docs/Glossary/Void_element
+     *
+     * @var string[]
+     */
+    public const VOID_TAGS = ['area','base','br','col','embed','hr','img', 'input','link','meta','source','track','wbr'];
+
+    /**
      * Adds an HtmlElement to this element
      *
      * @see \Zalt\Html\Creator
@@ -1327,7 +1336,7 @@ class HtmlElement implements ElementInterface, Procrastinator
                 $html .= $this->_htmlAttribs($this->_renderAttributes());
             }
 
-            if ($has_content || $this->renderClosingTag) {
+            if ($has_content || $this->renderClosingTag || !in_array($this->tagName, self::VOID_TAGS)) {
                 $html .= '>';
 
                 $html .= $content;
